@@ -1,0 +1,16 @@
+[project]
+name = "homework-010"
+version = "0.1.0"
+description = "База даних для системи управління завданнями. База даних містить таблиці для користувачів, статусів завдань і самих завдань."
+authors = [
+    {name = "Olga Lagodna",email = "lagodna.olga@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
