@@ -24,11 +24,11 @@ def generate_fake_data(number_users, status, number_tasks) -> tuple():
         fake_tasks.append({
            "title": fake_data.text(max_nb_chars=100),
            "description": fake_data.paragraph(),
-           "status_id": random.randint(1, len(STATUS)),
+           "status_id": random.randint(1, len(status)),
            "user_id": random.randint(1, number_users)
         })
        
-    return fake_users, status, fake_tasks  
+    return fake_users, status, fake_tasks
 
 
 def prepare_data (fake_users, status, fake_tasks) -> tuple():
@@ -54,11 +54,11 @@ def insert_data_to_db (users, status, tasks) -> None:
     with sqlite3.connect('task_manager.db') as con:
         cur = con.cursor()
 
-        sql_to_users = """INSERT INTO users(fullname, email)
+        sql_to_users = """INSERT OR IGNORE INTO users(fullname, email)
         VALUES (?, ?)"""
         cur.executemany(sql_to_users, users)
 
-        sql_to_status = """INSERT INTO status(name)
+        sql_to_status = """INSERT OR IGNORE INTO status(name)
         VALUES (?)"""
         cur.executemany(sql_to_status, status)
 
